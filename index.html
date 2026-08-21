@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>אופק | בונה תיק מניות</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="market.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav><a class="brand" href="#">אופק<span>·</span></a><div class="tabs" role="tablist"><button class="tab active" data-view="builderView">בונה התיק</button><button class="tab" data-view="marketView">שוק בזמן אמת</button></div><div class="nav-note">Portfolio Intelligence</div><button class="ghost" id="resetBtn">איפוס</button></nav>
+      <section class="hero">
+        <p class="eyebrow">מנוע לתכנון, לא הבטחת רווח</p>
+        <h1>בונים תיק<br><em>עם כיוון ברור.</em></h1>
+        <p class="lead">הזן את היעדים שלך, בחר את רמת הסיכון וקבל הקצאה מפוזרת שמעדיפה תשואה צפויה — בלי להתעלם מהסיכון.</p>
+      </section>
+      <div id="builderView">
+      <section class="workspace">
+        <aside class="controls card">
+          <div class="section-head"><span class="step">01</span><h2>העדפות התיק</h2></div>
+          <label>סכום להשקעה <div class="money"><span>₪</span><input id="amount" type="number" min="1000" step="1000" value="100000" /></div></label>
+          <label>אופק השקעה <select id="horizon"><option value="1">עד שנה</option><option value="3" selected>3–5 שנים</option><option value="7">7+ שנים</option></select></label>
+          <label>פרופיל סיכון <div class="risk-options" id="riskOptions"><button data-risk="low">שמרני</button><button class="selected" data-risk="medium">מאוזן</button><button data-risk="high">צמיחה</button></div></label>
+          <label>מספר ניירות <input id="count" type="range" min="4" max="10" value="7" /><output id="countValue">7 חברות</output></label>
+          <button class="primary" id="buildBtn">בנה את התיק <span>←</span></button>
+          <p class="tiny">החישוב הוא כלי לימודי המבוסס על הנחות. הוא אינו ייעוץ או שיווק השקעות.</p>
+        </aside>
+        <section class="results">
+          <div class="metric-grid">
+            <article class="metric card"><span>תשואה שנתית משוערת</span><strong id="returnMetric">—</strong><small id="returnNote">לחץ לבניית התיק</small></article>
+            <article class="metric card"><span>רמת תנודתיות</span><strong id="riskMetric">—</strong><small id="riskNote">פיזור טרם חושב</small></article>
+            <article class="metric card"><span>ערך עתידי משוער</span><strong id="futureMetric">—</strong><small id="futureNote">בהתאם לאופק שבחרת</small></article>
+          </div>
+          <article class="allocation card">
+            <div class="allocation-header"><div><span class="step">02</span><h2>ההקצאה המוצעת</h2></div><span class="status" id="status">ממתין לנתונים</span></div>
+            <div id="emptyState" class="empty"><div class="spark">✦</div><p>התיק שלך יופיע כאן</p><small>הקצאה מותאמת לסיכון, לאופק ולמספר הניירות שבחרת</small></div>
+            <div id="portfolio" class="portfolio hidden"></div>
+          </article>
+          <article class="insight card"><span class="step">03</span><div><h2>איך המנוע מקבל החלטה?</h2><p id="insightText">הוא מדרג כל מניה ביחס בין תשואה צפויה לתנודתיות, מגביל חשיפה לנייר בודד ומשאיר מגוון סקטוריאלי.</p></div></article>
+        </section>
+      </section>
+      <section class="universe"><div><p class="eyebrow">נתונים ניתנים לעריכה</p><h2>יקום ההשקעה</h2></div><p>ערכי התשואה והתנודתיות כאן הם נתוני דוגמה. עדכן אותם לפני שימוש בהחלטה אמיתית.</p><div id="stockEditor" class="stock-editor"></div></section>
+      </div>
+      <section id="marketView" class="market-view hidden">
+        <div class="market-top"><div><p class="eyebrow">נתוני שוק חיים</p><h2>מעקב בזמן אמת</h2><p>מחירים עבור מניות אמריקאיות, בזמן פעילות המסחר של הבורסה.</p></div><div class="api-card"><label for="apiKey">Finnhub API Key</label><div><input id="apiKey" type="password" placeholder="הדבק מפתח אישי" autocomplete="off"/><button id="saveApiKey">שמור</button></div><small>המפתח נשמר רק בדפדפן שלך.</small></div></div>
+        <div class="market-actions"><form id="symbolForm"><input id="symbolInput" aria-label="סימול מניה" placeholder="לדוגמה: AAPL" maxlength="12" /><button class="primary" type="submit">הוסף למעקב <span>←</span></button></form><button id="refreshQuotes" class="ghost">רענון מחירים</button><span id="marketStatus" class="market-status">הוסף מפתח API כדי להתחיל</span></div>
+        <div id="quoteGrid" class="quote-grid"></div>
+        <p class="market-disclaimer">המחירים מיועדים למידע בלבד ואינם הצעת קנייה או מכירה. נתון מאוחר, חסר או שגוי אפשרי; יש לאמת מול הברוקר לפני פעולה.</p>
+      </section>
+    </main>
+    <template id="rowTemplate"><div class="stock-row"><span class="ticker"></span><span class="company"></span><input class="expected" type="number" min="-50" max="100" step="0.5" title="תשואה שנתית צפויה" /><span class="percent">%</span><input class="volatility" type="number" min="1" max="100" step="0.5" title="תנודתיות" /><span class="percent">%</span></div></template>
+    <script src="app.js"></script>
+  </body>
+</html>
